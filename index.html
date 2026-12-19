@@ -104,6 +104,8 @@
       font: inherit; font-weight: 700; text-decoration: none; color: var(--ink);
       box-shadow: 3px 3px 0 var(--ink);
     }
+    .btn-copy { margin-left: 10px; cursor: pointer; background: transparent; box-shadow: none; }
+    .btn-copy:hover { transform: none; box-shadow: none; background: rgba(255,255,255,.5); }
     .btn:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
     .btn:active { transform: translate(3px, 3px); box-shadow: none; }
 
@@ -185,6 +187,7 @@
       <p>We'll email the date and place as soon as they're set. Want to bring a problem, give a talk, or help with food? Say so in your note.</p>
       <!-- TODO: replace mailto with the interest-list form URL -->
       <a class="btn" href="mailto:hello@stbrainconnect.org?subject=Add%20me%20to%20the%20interest%20list&amp;body=Name%3A%0AI%20work%20in%20education%20%2F%20I%20build%3A%0AWhat%20I%27d%20like%20to%20bring%3A%0A">Join the interest list</a>
+      <button type="button" class="btn btn-copy" data-copy="hello@stbrainconnect.org" aria-live="polite">Copy email</button>
     </section>
     <div class="wire"></div>
 
@@ -199,5 +202,27 @@
     <p><a href="mailto:hello@stbrainconnect.org">hello@stbrainconnect.org</a> · <a href="code-of-conduct.html">Code of Conduct</a> · <a href="sponsors.html">Sponsor us</a></p>
     <p>Independent and volunteer-run. Not affiliated with St. Vrain Valley Schools or any district.</p>
   </footer>
+  <script>
+    // Copy an email address for people whose mail app doesn't open from a mailto link.
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      var label = btn.textContent;
+      btn.addEventListener('click', function () {
+        var text = btn.dataset.copy;
+        function done(ok) {
+          btn.textContent = ok ? 'Copied!' : text;
+          setTimeout(function () { btn.textContent = label; }, 2500);
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+        } else {
+          var t = document.createElement('textarea');
+          t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+          document.body.appendChild(t); t.select();
+          var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(t); done(ok);
+        }
+      });
+    });
+  </script>
 </body>
 </html>
