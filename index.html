@@ -75,18 +75,23 @@
       display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
       padding: var(--gap) 0;
     }
+    /* each connector is a T: a center stub plus a crossbar halfway across the gap, so no line
+       ever sits on a box border and doubles up */
     .split::before, .split::after {
-      content: ""; position: absolute; height: var(--line); background: var(--ink);
+      content: ""; position: absolute; height: calc(var(--gap) / 2 + var(--line) / 2);
       left: calc((100% - 24px) / 4); right: calc((100% - 24px) / 4);
+      background:
+        linear-gradient(var(--ink), var(--ink)) center / var(--line) 100% no-repeat,
+        linear-gradient(var(--ink), var(--ink)) 0 0 / 100% var(--line) no-repeat;
     }
-    .split::before { top: 0; }
-    .split::after { bottom: 0; }
+    .split::before { top: 0; background-position: center top, left bottom; }
+    .split::after { bottom: 0; background-position: center bottom, left top; }
     .split .box::before, .split .box::after {
-      content: ""; position: absolute; left: 50%; width: var(--line); height: var(--gap);
+      content: ""; position: absolute; left: 50%; width: var(--line); height: calc(var(--gap) / 2);
       margin-left: calc(var(--line) / -2); background: var(--ink);
     }
-    .split .box::before { top: calc(-1 * var(--gap) - var(--line)); }
-    .split .box::after { bottom: calc(-1 * var(--gap) - var(--line)); }
+    .split .box::before { top: calc(-1 * var(--gap) / 2 - var(--line)); }
+    .split .box::after { bottom: calc(-1 * var(--gap) / 2 - var(--line)); }
     .split .box p { font-size: .92rem; }
 
     .schedule { width: 100%; border-collapse: collapse; margin-top: 8px; }
@@ -130,6 +135,8 @@
       .box { padding: 18px; }
       .split { grid-template-columns: 1fr; gap: var(--gap); }
       .split::before, .split::after, .split .box:first-child::after { display: none; }
+      .split .box::before { top: calc(-1 * var(--gap) - var(--line)); height: var(--gap); }
+      .split .box::after { bottom: calc(-1 * var(--gap) - var(--line)); height: var(--gap); }
     }
     @media (prefers-reduced-motion: reduce) {
       .btn:hover, .btn:active { transform: none; }
