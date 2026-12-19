@@ -118,15 +118,6 @@
       border: var(--line) solid var(--ink); border-radius: 6px;
     }
     .icon svg { width: 22px; height: 22px; }
-    .icon-wrap { position: relative; }
-    /* sits beside the envelope without pulling it off the connector line */
-    .copy {
-      position: absolute; left: calc(100% + 12px); top: 0; height: 46px; padding: 0 14px; white-space: nowrap;
-      border: var(--line) solid var(--ink); border-radius: 6px; background: var(--white);
-      font: inherit; font-size: .9rem; font-weight: 700; color: var(--ink); cursor: pointer;
-    }
-    .copy:hover { background: var(--paper); }
-    .copy:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
     footer { max-width: 680px; margin: 0 auto; padding: 8px 16px 48px; text-align: center; }
 
@@ -205,17 +196,14 @@
     <div class="wire"></div>
 
     <div class="icons">
-      <div class="icon-wrap">
-      <a class="icon butter" href="mailto:hello@stbrainconnect.org" aria-label="Email hello@stbrainconnect.org">
+      <a class="icon butter" href="mailto:hello@stbrainconnect.org" data-email="hello@stbrainconnect.org" aria-label="Email hello@stbrainconnect.org">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
       </a>
-      <button type="button" class="copy" data-copy="hello@stbrainconnect.org" aria-live="polite">Copy email</button>
-      </div>
     </div>
   </main>
 
   <footer class="small">
-    <p><a href="mailto:hello@stbrainconnect.org">hello@stbrainconnect.org</a> · <a href="code-of-conduct.html">Code of Conduct</a> · <a href="sponsors.html">Sponsor us</a></p>
+    <p><a href="mailto:hello@stbrainconnect.org" data-email="hello@stbrainconnect.org">hello@stbrainconnect.org</a> · <a href="code-of-conduct.html">Code of Conduct</a> · <a href="sponsors.html">Sponsor us</a></p>
     <p>Independent and volunteer-run. Not affiliated with St. Vrain Valley Schools or any district.</p>
   </footer>
   <script src="https://tally.so/widgets/embed.js" async></script>
@@ -228,27 +216,6 @@
       }
     });
   </script>
-  <script>
-    // Copy an email address for people whose mail app doesn't open from a mailto link.
-    document.querySelectorAll('[data-copy]').forEach(function (btn) {
-      var label = btn.textContent;
-      btn.addEventListener('click', function () {
-        var text = btn.dataset.copy;
-        function done(ok) {
-          btn.textContent = ok ? 'Copied!' : text;
-          setTimeout(function () { btn.textContent = label; }, 2500);
-        }
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
-        } else {
-          var t = document.createElement('textarea');
-          t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
-          document.body.appendChild(t); t.select();
-          var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
-          document.body.removeChild(t); done(ok);
-        }
-      });
-    });
-  </script>
+  <script src="email.js"></script>
 </body>
 </html>

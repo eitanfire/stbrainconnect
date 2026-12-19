@@ -46,8 +46,6 @@
       border: var(--line) solid var(--ink); border-radius: 6px; background: #fff;
       font: inherit; font-weight: 700; text-decoration: none; color: var(--ink); box-shadow: 3px 3px 0 var(--ink);
     }
-    .btn-copy { margin-left: 10px; cursor: pointer; background: transparent; box-shadow: none; }
-    .btn-copy:hover { transform: none; box-shadow: none; background: rgba(255,255,255,.5); }
     .btn:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
     .btn:active { transform: translate(3px, 3px); box-shadow: none; }
     .small { font-size: .85rem; color: var(--soft); }
@@ -112,35 +110,13 @@
     <section class="box mint center">
       <h2>Interested?</h2>
       <p>Tell me a little about your team and I'll reply within a few days.</p>
-      <a class="btn" href="mailto:eitan@stbrainconnect.org?subject=Sponsoring%20The%20St.%20Brain%20Connection">Email eitan@stbrainconnect.org</a>
-      <button type="button" class="btn btn-copy" data-copy="eitan@stbrainconnect.org" aria-live="polite">Copy email</button>
+      <a class="btn" href="mailto:eitan@stbrainconnect.org?subject=Sponsoring%20The%20St.%20Brain%20Connection" data-email="eitan@stbrainconnect.org" data-subject="Sponsoring The St. Brain Connection">Email eitan@stbrainconnect.org</a>
     </section>
   </main>
 
   <footer class="small">
     <p><a href="./">Back to The St. Brain Connection</a> · <a href="code-of-conduct.html">Code of Conduct</a></p>
   </footer>
-  <script>
-    // Copy an email address for people whose mail app doesn't open from a mailto link.
-    document.querySelectorAll('[data-copy]').forEach(function (btn) {
-      var label = btn.textContent;
-      btn.addEventListener('click', function () {
-        var text = btn.dataset.copy;
-        function done(ok) {
-          btn.textContent = ok ? 'Copied!' : text;
-          setTimeout(function () { btn.textContent = label; }, 2500);
-        }
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
-        } else {
-          var t = document.createElement('textarea');
-          t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
-          document.body.appendChild(t); t.select();
-          var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
-          document.body.removeChild(t); done(ok);
-        }
-      });
-    });
-  </script>
+  <script src="email.js"></script>
 </body>
 </html>
