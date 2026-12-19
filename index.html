@@ -104,8 +104,6 @@
       font: inherit; font-weight: 700; text-decoration: none; color: var(--ink);
       box-shadow: 3px 3px 0 var(--ink);
     }
-    .btn-copy { margin-left: 10px; cursor: pointer; background: transparent; box-shadow: none; }
-    .btn-copy:hover { transform: none; box-shadow: none; background: rgba(255,255,255,.5); }
     .btn:hover { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
     .btn:active { transform: translate(3px, 3px); box-shadow: none; }
 
@@ -115,6 +113,15 @@
       border: var(--line) solid var(--ink); border-radius: 6px;
     }
     .icon svg { width: 22px; height: 22px; }
+    .icon-wrap { position: relative; }
+    /* sits beside the envelope without pulling it off the connector line */
+    .copy {
+      position: absolute; left: calc(100% + 12px); top: 0; height: 46px; padding: 0 14px; white-space: nowrap;
+      border: var(--line) solid var(--ink); border-radius: 6px; background: var(--white);
+      font: inherit; font-size: .9rem; font-weight: 700; color: var(--ink); cursor: pointer;
+    }
+    .copy:hover { background: var(--paper); }
+    .copy:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
     footer { max-width: 680px; margin: 0 auto; padding: 8px 16px 48px; text-align: center; }
 
@@ -187,14 +194,16 @@
       <p>We'll email the date and place as soon as they're set. Want to bring a problem, give a talk, or help with food? Say so in your note.</p>
       <!-- TODO: replace mailto with the interest-list form URL -->
       <a class="btn" href="mailto:hello@stbrainconnect.org?subject=Add%20me%20to%20the%20interest%20list&amp;body=Name%3A%0AI%20work%20in%20education%20%2F%20I%20build%3A%0AWhat%20I%27d%20like%20to%20bring%3A%0A">Join the interest list</a>
-      <button type="button" class="btn btn-copy" data-copy="hello@stbrainconnect.org" aria-live="polite">Copy email</button>
     </section>
     <div class="wire"></div>
 
     <div class="icons">
+      <div class="icon-wrap">
       <a class="icon butter" href="mailto:hello@stbrainconnect.org" aria-label="Email hello@stbrainconnect.org">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
       </a>
+      <button type="button" class="copy" data-copy="hello@stbrainconnect.org" aria-live="polite">Copy email</button>
+      </div>
     </div>
   </main>
 
