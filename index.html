@@ -192,8 +192,7 @@
     <section class="box mint cta" id="join">
       <h2>Be there for the first night</h2>
       <p>We'll email the date and place as soon as they're set. Want to bring a problem, give a talk, or help with food? Say so in your note.</p>
-      <!-- TODO: replace mailto with the interest-list form URL -->
-      <a class="btn" href="mailto:hello@stbrainconnect.org?subject=Add%20me%20to%20the%20interest%20list&amp;body=Name%3A%0AI%20work%20in%20education%20%2F%20I%20build%3A%0AWhat%20I%27d%20like%20to%20bring%3A%0A">Join the interest list</a>
+      <a class="btn" id="join-btn" href="https://tally.so/r/o9BNqX">Join the interest list</a>
     </section>
     <div class="wire"></div>
 
@@ -211,6 +210,16 @@
     <p><a href="mailto:hello@stbrainconnect.org">hello@stbrainconnect.org</a> · <a href="code-of-conduct.html">Code of Conduct</a> · <a href="sponsors.html">Sponsor us</a></p>
     <p>Independent and volunteer-run. Not affiliated with St. Vrain Valley Schools or any district.</p>
   </footer>
+  <script src="https://tally.so/widgets/embed.js" async></script>
+  <script>
+    // Open the interest-list form as a pop-up; without the Tally script the link opens the form page.
+    document.getElementById('join-btn').addEventListener('click', function (e) {
+      if (window.Tally) {
+        e.preventDefault();
+        window.Tally.openPopup('o9BNqX', { layout: 'modal', width: 520, overlay: true, autoClose: 4000 });
+      }
+    });
+  </script>
   <script>
     // Copy an email address for people whose mail app doesn't open from a mailto link.
     document.querySelectorAll('[data-copy]').forEach(function (btn) {
