@@ -102,6 +102,12 @@
 
     .rules { display: grid; gap: 14px; }
 
+    .team { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 14px; }
+    .team li { padding-top: 14px; border-top: 1.5px dashed #BDBDB9; }
+    .team li:first-child { padding-top: 0; border-top: 0; }
+    .team .role { font-weight: 400; color: var(--soft); }
+    .team p { margin: 2px 0 0; font-size: .92rem; }
+
     .cta { text-align: center; padding: 28px 24px; }
     .btn {
       display: inline-block; margin-top: 12px; padding: 10px 18px;
@@ -186,6 +192,31 @@
     <section class="box">
       <h2>Why "St. Brain"?</h2>
       <p>In and around Longmont, everything is named for St. Vrain: the creek, the park, the greenway, the schools. The name goes back to Ceran St. Vrain, a fur trader in the 1830s. There was probably never an actual Saint Vrain, so we figured there was room for a Saint Brain.</p>
+    </section>
+    <div class="wire"></div>
+
+    <section class="box">
+      <h2>The Brain Trust</h2>
+      <p class="small">The volunteers who run it.</p>
+      <ul class="team">
+        <li>
+          <strong><a href="https://www.linkedin.com/in/eitanfire">Eitan Fire</a></strong> <span class="role">· Lead Organizer</span>
+          <p>Computer science teacher, CSTA Responsible AI Fellow, and BoulderJS organizer.</p>
+          <p><a href="mailto:eitan@stbrainconnect.org" data-email="eitan@stbrainconnect.org">eitan@stbrainconnect.org</a></p>
+        </li>
+        <li>
+          <!-- TODO: LinkedIn URL -->
+          <strong>Eric McRoberts</strong> <span class="role">· Teacher Outreach Lead</span>
+          <p>Classroom teacher. Helps get the word out to schools around the area.</p>
+          <p><a href="mailto:eric@stbrainconnect.org" data-email="eric@stbrainconnect.org">eric@stbrainconnect.org</a></p>
+        </li>
+        <li>
+          <!-- TODO: LinkedIn URL -->
+          <strong>Alan Meigs</strong> <span class="role">· Partnerships &amp; Venue Lead</span>
+          <p>Organizer of our sister meetup for AI practitioners.</p>
+          <p><a href="mailto:alan@stbrainconnect.org" data-email="alan@stbrainconnect.org">alan@stbrainconnect.org</a></p>
+        </li>
+      </ul>
     </section>
     <div class="wire"></div>
 
